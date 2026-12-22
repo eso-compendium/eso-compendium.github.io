@@ -445,7 +445,7 @@ body.tp { display: block; height: auto; min-height: 100%; }
 {"encounter":"ENCOUNTER","of":"OF","players":"players","chapter":"Chapter","trialInfo":"Trial info",
  "legend":"Legend","zoomFit":"Fit","zoomOut":"Zoom out","zoomIn":"Zoom in","details":"Details","detailsBtn":"Details ↓","close":"Close",
  "hp":"HP","throughout":"Whole fight","fromPull":"From the pull · whole fight","pull":"Pull","notPlaced":"Not placed yet","notPlacedFoot":"not placed yet","phasesNotYet":"? Phases not documented yet",
- "afterLbl":"After","more":"more","skullMark":"☠","adds":"Adds","elementUnknown":"ELEMENT UNKNOWN",
+ "afterLbl":"After","more":"more","skullMark":"☠","adds":"Adds",
  "entities":"Entities","moreBtn":"More ›","lessBtn":"‹ Less","causedBy":"caused by","after":"after","inPhase":"in","atWord":"at",
  "patch":"Patch","checked":"checked","steps":"Steps","members":"Members","causedByThis":"Caused by this",
  "yes":"Yes","no":"No","shapes":"Shape","modifiers":"Shape modifier","icons":"Icon","elements":"Element",
@@ -474,8 +474,8 @@ body.tp { display: block; height: auto; min-height: 100%; }
 <script>
 (function () {
 'use strict';
-const D = {"page": "home", "mode": "public", "generated": "2026-10-19", "trials": [{"name": "Sanity's Edge", "slug": "sanitys-edge", "chapter": "Necrom", "encounters": 3}], "planned": [{"name": "Rockgrove", "status": "In progress"}, {"name": "Lucent Citadel", "status": "Planned"}]};
-const C = {"slogan": "We don't tell you how to run a trial. We document how it works.", "about": "One place for how every mechanic in ESO's trials works, encounter by encounter, with sources.", "detailsTagline": "Every mechanic, no strategy.", "provenance": "Mechanics documented from ESO Logs, community guides and team observation. Each entry shows its sources.", "disclaimer": "Fan-made and not affiliated with ZeniMax Online Studios or Bethesda. The Elder Scrolls Online is a trademark of ZeniMax Media Inc.", "guild": "Undaunted Elites", "guildTagline": "Conquer Together", "colorScheme": "dark", "colors": {"bg": "#070504", "paper": "#0E0B07", "panel": "#1A140D", "panelGrad": "linear-gradient(180deg, #231B12 0%, #130F0A 100%)", "line": "#4A3A24", "frame": "#6B5A33", "slot": "#2B2217", "ink": "#EFE4CC", "muted": "#C2AE8A", "faint": "#9A8566", "neutral": "#9A8566", "accent": "#E6B865", "wipe": "#FF4D6A", "glow": "radial-gradient(90% 70% at 50% 0%, #2A2016 0%, transparent 70%)", "phase": ["#EAC5B8", "#A28375", "#748F81", "#CBB0C4", "#B2B79A", "#88899B"], "element": {"Shock": "#58A6FF", "Fire": "#FF6B3D", "Poison": "#52D273", "Frost": "#8FDDF2", "Oblivion": "#C39BFF"}}, "fonts": {"display": "'Cinzel', Georgia, 'Times New Roman', serif", "body": "'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"}, "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@500;700&display=swap", "trialsPlanned": [{"name": "Rockgrove", "status": "In progress"}, {"name": "Lucent Citadel", "status": "Planned"}]};
+const D = {"page": "home", "mode": "public", "generated": "2026-12-22", "trials": [{"name": "Sanity's Edge", "slug": "sanitys-edge", "chapter": "Necrom", "encounters": 3}, {"name": "Rockgrove", "slug": "rockgrove", "chapter": "Blackwood", "encounters": 3}], "planned": [{"name": "Lucent Citadel", "status": "Planned"}]};
+const C = {"slogan": "We don't tell you how to run a trial. We document how it works.", "about": "One place for how every mechanic in ESO's trials works, encounter by encounter, with sources.", "detailsTagline": "Every mechanic, no strategy.", "provenance": "Mechanics documented from ESO Logs, community guides and team observation. Each entry shows its sources.", "disclaimer": "Fan-made and not affiliated with ZeniMax Online Studios or Bethesda. The Elder Scrolls Online is a trademark of ZeniMax Media Inc.", "guild": "Undaunted Elites", "guildTagline": "Conquer Together", "colorScheme": "dark", "colors": {"bg": "#070504", "paper": "#0E0B07", "panel": "#1A140D", "panelGrad": "linear-gradient(180deg, #231B12 0%, #130F0A 100%)", "line": "#4A3A24", "frame": "#6B5A33", "slot": "#2B2217", "ink": "#EFE4CC", "muted": "#C2AE8A", "faint": "#9A8566", "neutral": "#9A8566", "accent": "#E6B865", "wipe": "#FF4D6A", "glow": "radial-gradient(90% 70% at 50% 0%, #2A2016 0%, transparent 70%)", "phase": ["#EAC5B8", "#A28375", "#748F81", "#CBB0C4", "#B2B79A", "#88899B"], "element": {"Shock": "#58A6FF", "Fire": "#FF6B3D", "Poison": "#52D273", "Frost": "#8FDDF2", "Oblivion": "#C39BFF"}}, "fonts": {"display": "'Cinzel', Georgia, 'Times New Roman', serif", "body": "'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"}, "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@500;700&display=swap", "trialsPlanned": [{"name": "Lucent Citadel", "status": "Planned"}]};
 const HOOKS = {};
 const jsonOf = id => { const e = document.getElementById(id); return e ? JSON.parse(e.textContent) : {}; };
 const STR = jsonOf('strings');
@@ -893,8 +893,9 @@ function groupBy(rows, always) {
   if (!els.length) return rows.length ? [{ label: null, el: null, rows }] : [];
   els.sort((a, b) => { const ia = VOC_EL.indexOf(a), ib = VOC_EL.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); });
   const g = els.map(e => ({ label: e.toUpperCase(), el: e, rows: rows.filter(r => elemOf(r) === e) }));
-  const unk = rows.filter(r => !elemOf(r));
-  if (unk.length) g.push({ label: STR.elementUnknown, el: null, rows: unk });
+  /* rows without an Element (empty = not applicable) stand first and carry no label, so they do not read as part of a group (spec §12.24 point 62) */
+  const none = rows.filter(r => !elemOf(r));
+  if (none.length) g.unshift({ label: null, el: null, rows: none });
   return g;
 }
 const casterOf = r => (r.Caster || '').trim();
@@ -917,7 +918,7 @@ function prep(b, M) {
   const rest = listed.filter(r => !isWipe(r)).sort(cmpRows);
   const groups = groupBy(rest, b.kind === 'band');            // element groups (used by the band)
   // top-level columns of a block (spec §4.7): per encounter-boss Caster when more than one boss has rows, else per Element
-  const secs = rows => { const g = groupBy(rows, false); return (g.length > 1 || (g.length === 1 && g[0].label)) ? g.map(x => ({ title: { text: x.label, el: x.el, dot: true }, rows: x.rows })) : [{ title: null, rows }]; };
+  const secs = rows => { const g = groupBy(rows, false); return (g.length > 1 || (g.length === 1 && g[0].label)) ? g.map(x => ({ title: x.label ? { text: x.label, el: x.el, dot: true } : null, rows: x.rows })) : [{ title: null, rows }]; };
   const used = M.bossOrder.filter(n => rest.some(r => casterOf(r) === n));
   let cols = [];
   if (b.kind !== 'band' && rest.length) {
@@ -927,7 +928,7 @@ function prep(b, M) {
       if (other.length) cols.push({ title: null, sections: secs(other) });
     } else {
       const g = groupBy(rest, false);
-      if (g.length > 1 || (g.length === 1 && g[0].label)) g.forEach(x => cols.push({ title: { text: x.label, el: x.el, dot: true }, sections: [{ title: null, rows: x.rows }] }));
+      if (g.length > 1 || (g.length === 1 && g[0].label)) g.forEach(x => cols.push({ title: x.label ? { text: x.label, el: x.el, dot: true } : null, sections: [{ title: null, rows: x.rows }] }));
       else cols = [{ title: null, sections: [{ title: null, rows: rest }] }];
     }
   }
@@ -1504,11 +1505,11 @@ function bandTokens(b) {
   b.view.wipes.forEach(x => toks.push({ kind: 'row', row: x.row, via: x.via, cnt: 1, wipe: 1 }));
   /* Element groups hold the rows and the adds together: "FIRE ● Enraged Fragment (Inferno ✋)" (spec §10.16) */
   const gs = new Map();
-  const slot = (e, label) => { const k = e || ''; if (!gs.has(k)) gs.set(k, { el: e || null, label: label || (e ? e.toUpperCase() : STR.elementUnknown), rows: [], ents: [] }); return gs.get(k); };
+  const slot = (e, label) => { const k = e || ''; if (!gs.has(k)) gs.set(k, { el: e || null, label: label || (e ? e.toUpperCase() : null), rows: [], ents: [] }); return gs.get(k); };
   b.view.groups.forEach(g => { const t = slot(g.el, g.label); g.rows.forEach(r => t.rows.push(r)); });
   b.adds.forEach(e => slot(elemOf(e) || null).ents.push(e));
   const idx = e => { const i = VOC_EL.indexOf(e); return i < 0 ? 99 : i; };
-  [...gs.values()].sort((a, c) => (a.el ? 0 : 1) - (c.el ? 0 : 1) || idx(a.el) - idx(c.el)).forEach(g => {
+  [...gs.values()].sort((a, c) => (a.el ? 1 : 0) - (c.el ? 1 : 0) || idx(a.el) - idx(c.el)).forEach(g => {
     toks.push({ kind: 'gl', g, cnt: 0 });
     g.rows.forEach(r => toks.push({ kind: 'row', row: r, cnt: 1 }));
     g.ents.forEach(e => toks.push({ kind: 'ent', ent: e, ab: topAbility(e), cnt: 1 }));
@@ -1534,7 +1535,7 @@ function stripFlow(b, toks, more) {
   toks.forEach(t => {
     if (t.kind === 'lbl') { const l = el('button', 'lbl', title.toUpperCase()); l.type = 'button'; l.setAttribute('data-strip', b.phase.Name); l.onclick = () => openSec('a:' + b.phase.Name); flow.appendChild(l); }
     else if (t.kind === 'row') flow.appendChild(snEl(t.row, t.via));
-    else if (t.kind === 'gl') { const g = el('span', 'gl'); const d = el('i'); if (t.g.el) d.style.setProperty('--gc', elColor(t.g.el)); g.appendChild(d); g.appendChild(document.createTextNode(t.g.label || '')); flow.appendChild(g); }
+    else if (t.kind === 'gl') { if (!t.g.label) return; const g = el('span', 'gl'); const d = el('i'); if (t.g.el) d.style.setProperty('--gc', elColor(t.g.el)); g.appendChild(d); g.appendChild(document.createTextNode(t.g.label || '')); flow.appendChild(g); }
     else if (t.kind === 'ent') {
       const g = el('span', 'addg'); g.appendChild(chipEl(t.ent));
       if (t.ab) { g.appendChild(document.createTextNode('(')); g.appendChild(snEl(t.ab, null)); g.appendChild(document.createTextNode(')')); }
